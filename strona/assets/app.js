@@ -20,8 +20,17 @@
   var lm=d.querySelector('.lang-m');
   lm.querySelector('.lm').addEventListener('click',function(e){e.stopPropagation();var o=lm.classList.toggle('open');this.setAttribute('aria-expanded',o)});
   d.addEventListener('click',function(e){if(!lm.contains(e.target)){lm.classList.remove('open');lm.querySelector('.lm').setAttribute('aria-expanded','false')}});
-  d.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){var l=b.dataset.lang;lm.classList.remove('open');if(l==='EN')return;
-    var n={PL:'Polish',DE:'German',CZ:'Czech'}[l];pokazT('Preview: the '+n+' version ('+l+') will be switched on in WordPress, together with the automatic translation.')})});
+  /* podglad: PL/DE/CZ przez Tlumacza Google (adres *.translate.goog); w WordPressie zastapi to wtyczka tlumaczaca */
+  var GH=/\.translate\.goog$/.test(location.hostname),GT={PL:'pl',DE:'de',CZ:'cs'};
+  var orig=GH?location.hostname.replace(/\.translate\.goog$/,'').replace(/--/g,'~').replace(/-/g,'.').replace(/~/g,'-'):location.hostname;
+  var gtHost=orig.replace(/-/g,'--').replace(/\./g,'-')+'.translate.goog';
+  var akt=GH?(new URLSearchParams(location.search).get('_x_tr_tl')||''):'en';
+  d.querySelectorAll('[data-lang]').forEach(function(b){var l=b.dataset.lang;b.setAttribute('aria-current',(GT[l]||'en')===akt?'true':'false');
+    b.addEventListener('click',function(){lm.classList.remove('open');
+      if(l==='EN'){if(GH)location.href='https://'+orig+location.pathname+location.hash;return}
+      if(/^(localhost|127\.)/.test(orig)){pokazT('The '+l+' version works on the published preview.');return}
+      location.href='https://'+gtHost+location.pathname+'?_x_tr_sl=auto&_x_tr_tl='+GT[l]+'&_x_tr_hl='+GT[l]+location.hash})});
+  var lmb=lm.querySelector('.lm');if(GH){var ak=Object.keys(GT).filter(function(k){return GT[k]===akt})[0];if(ak){lmb.firstChild?lmb.firstChild.nodeValue=ak:lmb.textContent=ak}}
 
   /* filmy: odtwarzacz dopiero po kliknieciu */
   d.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){var f=d.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label').replace('Play video: ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.innerHTML='';b.appendChild(f);b.removeAttribute('aria-label');b.style.cursor='default'},{once:true})});
