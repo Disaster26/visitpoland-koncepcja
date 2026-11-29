@@ -366,7 +366,7 @@ p{margin:0 0 1em}
 .lb .x{top:10px;right:10px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-:root{--bg:#fff;--card:#fff;--line2:#C9CCD3;--redt:#D80000;--hh:132px}
+:root{--bg:#fff;--card:#fff;--line2:#C9CCD3;--redt:#D80000;--hh:112px}
 html[data-theme="dark"]{--bg:#111115;--card:#1C1C22;--gray:#17171C;--ink:#F2F2F4;--txt:#C9CAD1;--mut:#A0A2AC;--line:#2E2F36;--line2:#45464F;--redt:#FF5C5C;color-scheme:dark}
 html[data-theme="dark"] .cat,html[data-theme="dark"] .more a,html[data-theme="dark"] .drone a,html[data-theme="dark"] .prose a,html[data-theme="dark"] .card h3 a:hover,html[data-theme="dark"] .mail:hover{color:var(--redt)}
 html[data-theme="dark"] .logo img{filter:drop-shadow(0 0 1px rgba(255,255,255,.6))}
@@ -382,7 +382,7 @@ html[data-theme="dark"] .hl li::before{background:#4CC777}
 .prose .fbh{margin-top:2em}
 
 /* naglowek: pasek narzedzi + zakladki */
-.bar1{height:84px;display:flex;align-items:center;gap:16px}
+.bar1{height:64px;display:flex;align-items:center;gap:16px}
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
 .langs{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .langs button,.lang-pop button{font:700 14px/1 var(--bd);letter-spacing:.02em;min-width:40px;height:38px;padding:0 10px;background:none;border:0;color:var(--ink);cursor:pointer}
@@ -422,8 +422,8 @@ html[data-theme="dark"] .theme .moon{display:none}html[data-theme="dark"] .theme
 .ytb b{font:800 15px/1 var(--hd);letter-spacing:-.02em}
 .ytb small{font:700 11.5px/1 var(--bd);color:var(--redt);margin-top:3px;white-space:nowrap}
 .ytb:hover b{color:var(--redt)}
-/* orzel i napis wieksze (uwagi 29.11 17:24, jak na zrzucie 150%) */
-.top .logo img{width:72px;height:80px}
+/* orzel w dawnej wielkosci, napis wiekszy, wszystko w pasku (uwagi 29.11 18:07) */
+.top .logo img{width:54px;height:60px}
 .top .logo{gap:12px}
 .top .logo b{color:var(--redt);font-size:30px}
 .flag{width:21px;height:14px;flex:none;border-radius:2px;vertical-align:-2px}
@@ -449,8 +449,8 @@ html[data-theme="dark"] .theme .moon{display:none}html[data-theme="dark"] .theme
 }
 @media (min-width:1280px) and (max-width:1439px){.mm{flex-wrap:nowrap;justify-content:space-between}}
 @media (max-width:1239px){
-  :root{--hh:72px}
-  .bar1{height:72px;gap:8px}
+  :root{--hh:60px}
+  .bar1{height:60px;gap:8px}
   .langs,.tools .btn,.tools .soc:not(.yt-top){display:none}
   .lang-m{display:block}
   .burger{display:block}
@@ -473,9 +473,9 @@ html[data-theme="dark"] .theme .moon{display:none}html[data-theme="dark"] .theme
   .soc2 svg{width:24px;height:24px}
   .logo img{width:38px;height:42px}.logo b{font-size:20px}
 }
-@media (max-width:1239px){.top .logo img{width:58px;height:64px}.top .logo b{font-size:27px}.top .logo{gap:10px}}
-@media (max-width:480px){.top .bar1{gap:8px}.theme{width:36px;height:38px}.logo{gap:7px}.logo b{font-size:18px}.top .logo{gap:7px}.top .logo b{font-size:22px}.top .logo img{width:48px;height:53px}.tools{gap:4px}.lm{min-width:46px;padding:0 7px}.ytb{padding:0 2px;gap:5px}.ytb-i{width:26px;height:19px}.ytb b{font-size:13px}.ytb small{font-size:10.5px}}
-@media (max-width:379px){.logo b{font-size:16px}.logo{gap:6px}.top .logo{gap:6px}.top .logo b{font-size:19px}.top .logo img{width:42px;height:47px}.theme{width:36px;height:38px}}
+@media (max-width:1239px){.top .logo img{width:44px;height:49px}.top .logo b{font-size:27px}.top .logo{gap:10px}}
+@media (max-width:480px){.top .bar1{gap:8px}.theme{width:36px;height:38px}.logo{gap:7px}.logo b{font-size:18px}.top .logo{gap:7px}.top .logo b{font-size:22px}.top .logo img{width:40px;height:45px}.tools{gap:4px}.lm{min-width:46px;padding:0 7px}.ytb{padding:0 2px;gap:5px}.ytb-i{width:26px;height:19px}.ytb b{font-size:13px}.ytb small{font-size:10.5px}}
+@media (max-width:379px){.logo b{font-size:16px}.logo{gap:6px}.top .logo{gap:6px}.top .logo b{font-size:19px}.top .logo img{width:36px;height:40px}.theme{width:36px;height:38px}}
 @media (max-width:399px){.ytb span{display:none}}
 
 /* naglowek podstrony */
@@ -660,7 +660,7 @@ blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:4px solid var(--red
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <div class="wrap bar1">
-    <a class="logo" href="../../" aria-label="Visit Poland, home"><img src="../../assets/img/o/logo-160.webp" width="72" height="80" alt=""><b translate="no">Visit Poland</b></a>
+    <a class="logo" href="../../" aria-label="Visit Poland, home"><img src="../../assets/img/o/logo-128.webp" width="54" height="60" alt=""><b translate="no">Visit Poland</b></a>
     <div class="tools">
       <a class="ytb yt-top" href="https://www.youtube.com/@visitpoland455" target="_blank" rel="noopener" aria-label="Visit Poland on YouTube (opens in a new window)" title="Visit Poland on YouTube"><svg class="ytb-i" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg><span translate="no"><b>YouTube</b><small>Visit Poland</small></span></a>
       <div class="langs" role="group" aria-label="Language" translate="no"><button type="button" data-lang="PL" lang="pl">PL</button><button type="button" data-lang="EN" lang="en" aria-current="true">EN</button><button type="button" data-lang="DE" lang="de">DE</button><button type="button" data-lang="CZ" lang="cs">CZ</button></div>
