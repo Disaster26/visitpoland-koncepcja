@@ -74,7 +74,7 @@
   /* filtry kategorii */
   d.querySelectorAll('.chips[data-for]').forEach(function(g){
     var box=d.getElementById(g.dataset.for),bs=[].slice.call(g.querySelectorAll('button')),cnt=d.getElementById('cnt-'+g.dataset.for.replace('grid-',''));
-    function filtr(f){var n=0;bs.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});[].forEach.call(box.children,function(c){var ok=f==='all'||(' '+c.dataset.k+' ').indexOf(' '+f+' ')>-1;c.hidden=!ok;if(ok)n++});box.scrollLeft=0;box.upd&&box.upd();if(cnt)cnt.textContent=n+(box.id==='grid-bike'?(n===1?' route':' routes'):(n===1?' place':' places'))}
+    function filtr(f){var n=0;bs.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});[].forEach.call(box.children,function(c){var solo=c.hasAttribute('data-solo'),ok=solo?f!=='all'&&c.dataset.k===f:(f==='all'||(' '+c.dataset.k+' ').indexOf(' '+f+' ')>-1);c.hidden=!ok;if(ok&&!solo)n++});box.scrollLeft=0;box.upd&&box.upd();if(cnt)cnt.textContent=n+(box.id==='grid-bike'?(n===1?' route':' routes'):box.id==='grid-drone'?(n===1?' film':' films'):(n===1?' place':' places'))}
     bs.forEach(function(b){b.addEventListener('click',function(){filtr(b.dataset.f)})});
     function zHash(){var h=location.hash.slice(1);if(h&&bs.some(function(b){return b.dataset.f===h}))filtr(h)}
     zHash();addEventListener('hashchange',zHash);
